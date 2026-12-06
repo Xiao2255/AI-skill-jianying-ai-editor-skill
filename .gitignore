@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+work/
+footage/
+reference/
+audio/
+.DS_Store
+Thumbs.db

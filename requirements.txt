@@ -1,0 +1,2 @@
+pyJianYingDraft>=0.3.1
+yt-dlp>=2025.0.0
