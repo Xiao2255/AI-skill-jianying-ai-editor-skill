@@ -12,6 +12,7 @@
 - **参考风格拆解**：自动用 `ffprobe` + `ffmpeg` 分析参考视频的分辨率、切镜时间戳、平均镜头时长（ASL）并生成轻量预览图。
 - **支持链接 & 零本地素材**：内置 `yt-dlp` 封装脚本 `fetch_media.py`，支持仅给参考视频链接自动下载、按 `--start`/`--end` 定向截取公开视频片段，或提取音频作 BGM。
 - **全自动目录约定**：`reference/`、`footage/`、`audio/`、`work/` 清晰分层，换任何 AI 都能一键上手。
+- **防串味安全清理**：内置 `cleanup_workspace.py`，支持导出前安全清理（只清参考视频、中间文件和未用到的废片，保护剪映草稿不离线）和导出后一键清空工作区，避免旧素材/旧风格污染下一条视频。
 
 ---
 
@@ -86,7 +87,8 @@ my-video-workspace/
         └── scripts/
             ├── fetch_media.py            # yt-dlp 下载参考视频 / 定向截取素材 / 提取音频
             ├── scan_workspace.py         # 扫描物料、检测参考视频切镜、生成预览图
-            └── build_draft.py            # 将 edit_plan.json 编译为剪映专业版草稿
+            ├── build_draft.py            # 将 edit_plan.json 编译为剪映专业版草稿
+            └── cleanup_workspace.py      # 剪辑后安全清理参考视频、废片或导出后一键清空工作区
 ```
 
 ---

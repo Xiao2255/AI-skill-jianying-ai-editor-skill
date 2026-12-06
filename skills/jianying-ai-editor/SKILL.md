@@ -90,3 +90,17 @@ python "<SKILL_DIR>\scripts\build_draft.py" --plan "<WORKSPACE>\work\edit_plan.j
 Confirm the command prints `SUCCESS: Built JianyingPro draft '<draft_name>'`, then tell the user:
 1. The exact draft name to open in **剪映专业版** (remind them to reopen/refresh Jianying if it was already open).
 2. A brief summary of the clips selected, total duration, pacing, and any suggested manual polish in Jianying.
+3. Remind them that once they finish exporting in JianyingPro, they can tell you to clean up the workspace so old references/footage never pollute the next video.
+
+### Step 6: Clean Up Workspace After Editing (Prevent Cross-Project Pollution)
+**CRITICAL RULE**: JianyingPro drafts reference `footage/` and `audio/` by absolute file path. Deleting referenced media *before* the user exports in JianyingPro will cause **"Media Offline / 素材丢失"**.
+
+Use [cleanup_workspace.py](./scripts/cleanup_workspace.py) in the right mode:
+* **Before export (safe cleanup — removes `reference/`, `work/`, resets `links.txt`, and deletes unused clips while keeping files referenced by the current draft)**:
+  ```powershell
+  python "<SKILL_DIR>\scripts\cleanup_workspace.py" --workspace "<WORKSPACE>" --mode safe
+  ```
+* **After the user confirms the video is exported in JianyingPro (full cleanup — empties `reference/`, `footage/`, `audio/`, `work/` for a clean slate)**:
+  ```powershell
+  python "<SKILL_DIR>\scripts\cleanup_workspace.py" --workspace "<WORKSPACE>" --mode all --confirm-exported
+  ```
