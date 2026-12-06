@@ -29,8 +29,8 @@
 ### 1. 克隆仓库并安装 Python 依赖
 
 ```powershell
-git clone <你的仓库地址>
-cd jianying-ai-editor-skill
+git clone https://github.com/Xiao2255/AI-skill-jianying-ai-editor-skill.git
+cd AI-skill-jianying-ai-editor-skill
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
 ```
